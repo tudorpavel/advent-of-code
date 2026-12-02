@@ -6,11 +6,16 @@ part2 = 0
 
 ranges.each do |start, finish|
   start.upto(finish) do |n|
-    next if n.to_s.size.odd?
+    1.upto(n.to_s.size / 2) do |slice_size|
+      slices = n.to_s.chars.each_slice(slice_size).map(&:join)
+      next if slices.uniq.size > 1
 
-    a, b = n.to_s.chars.each_slice(n.to_s.size / 2).map(&:join).map(&:to_i)
-    part1 += n if a == b
+      part1 += n if slices.size == 2
+      part2 += n
+      break
+    end
   end
 end
 
 puts part1
+puts part2
