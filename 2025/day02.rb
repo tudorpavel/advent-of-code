@@ -1,21 +1,20 @@
 lines = STDIN.read.split("\n")
 ranges = lines.first.split(',').map { |range_str| range_str.split('-').map(&:to_i) }
 
-part1 = 0
-part2 = 0
+part1 = Set.new
+part2 = Set.new
 
 ranges.each do |start, finish|
-  start.upto(finish) do |n|
-    1.upto(n.to_s.size / 2) do |slice_size|
-      slices = n.to_s.chars.each_slice(slice_size).map(&:join)
-      next if slices.uniq.size > 1
+  2.upto(finish.to_s.size) do |times|
+    0.upto(('9' * (finish.to_s.size / times)).to_i) do |i|
+      candidate = (i.to_s * times).to_i
+      next if candidate < start || candidate > finish
 
-      part1 += n if slices.size == 2
-      part2 += n
-      break
+      part1 << candidate if times == 2
+      part2 << candidate
     end
   end
 end
 
-puts part1
-puts part2
+puts part1.sum
+puts part2.sum
