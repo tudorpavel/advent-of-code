@@ -5,20 +5,18 @@ def min_check?(barcode, count)
   (b.size - 1).downto(0) do |i|
     next if b[i] == '?'
     i.step(0, -count) do |j|
-      return false unless ['?', b[i]].include?(b[j])
+      return false unless b[j] == '?' || b[j] == b[i]
     end
   end
   true
 end
 
-p1 = 0
-
-barcodes.each do |b|
-  1.upto(b.size) do |count|
-    next unless min_check?(b, count)
-    p1 += count
-    break
+def find_min(barcode)
+  1.upto(barcode.size) do |count|
+    next unless min_check?(barcode, count)
+    return count
   end
 end
 
-puts p1
+puts barcodes.map { find_min(it) }.sum # p1
+puts find_min(barcodes.join) # p2
